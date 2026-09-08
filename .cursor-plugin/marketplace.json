@@ -1,0 +1,18 @@
+{
+  "name": "oneshot-agent",
+  "owner": {
+    "name": "OneShot Agent",
+    "email": "tormine@gmail.com"
+  },
+  "metadata": {
+    "description": "The commercial action layer for AI agents — email, voice, SMS, research, enrichment, commerce, and autonomous compute, paid per call in USDC.",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "oneshot",
+      "source": "./plugins/oneshot",
+      "description": "Give Cursor real-world actions: send email, place calls, research people and companies, buy things, and run autonomous compute goals — each call priced and paid in USDC via x402."
+    }
+  ]
+}

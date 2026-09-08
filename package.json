@@ -1,0 +1,11 @@
+{
+  "name": "@oneshot/cursor-plugin",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Source of truth for the OneShot Agent plugin in the Cursor marketplace",
+  "scripts": {
+    "validate": "node scripts/validate.mjs",
+    "publish:dry": "./scripts/publish.sh",
+    "publish:push": "./scripts/publish.sh --push"
+  }
+}

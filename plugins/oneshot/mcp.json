@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "oneshot": {
+      "command": "npx",
+      "args": ["-y", "@oneshot-agent/mcp-server"],
+      "env": {
+        "CDP_API_KEY_ID": "${CDP_API_KEY_ID}",
+        "CDP_API_KEY_SECRET": "${CDP_API_KEY_SECRET}",
+        "CDP_WALLET_SECRET": "${CDP_WALLET_SECRET}",
+        "ONESHOT_BUDGET_DAILY": "${ONESHOT_BUDGET_DAILY}",
+        "ONESHOT_BUDGET_PER_TRANSACTION": "${ONESHOT_BUDGET_PER_TRANSACTION}"
+      }
+    }
+  }
+}

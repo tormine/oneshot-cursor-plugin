@@ -1,0 +1,64 @@
+---
+description: Which OneShot tool to reach for — routing between the 50 tools by the shape of the question
+---
+
+# Picking the right OneShot tool
+
+Reaching for the wrong tool usually means paying twice: once for the call that
+returns nothing useful, once for the one you should have made. Route by what you
+are actually looking for.
+
+## Finding people
+
+| You have | Use |
+|---|---|
+| Job title, company, or location filters | `oneshot_people_search` |
+| A LinkedIn URL or an email | `oneshot_enrich_profile` |
+| A name + company domain, need the address | `oneshot_find_email` |
+| An address of unknown quality | `oneshot_verify_email` |
+| A name, need everything | `oneshot_deep_research_person` |
+
+`oneshot_people_search` indexes corporate roles. It is the wrong tool for the
+owner of a dental practice or a roofing contractor — use `oneshot_local_search`,
+then `oneshot_local_resolve` to turn a business name and address into a domain and
+phone number.
+
+## Finding organizations
+
+| You have | Use |
+|---|---|
+| Industry, size, or location filters | `oneshot_company_search` |
+| A domain, name, LinkedIn URL, or ticker | `oneshot_enrich_company` |
+| A NAICS code and a government buyer | `oneshot_gov_solicitations` |
+
+## Reading the web
+
+`oneshot_web_search` for "what exists". `oneshot_web_read` for one known URL as
+markdown. `oneshot_research` for a synthesized answer with sources.
+`oneshot_browser` only when the page needs a session — a login, a form, a click
+path. Browser runs are priced per step, so they are the most expensive way to read
+a page and the only way to read some of them.
+
+## Person intelligence
+
+`oneshot_social_profiles` (accounts), `oneshot_article_search` (press),
+`oneshot_person_newsfeed` (recent posts), `oneshot_person_interests` (topics),
+`oneshot_person_interactions` (who they talk to). Each is a single-purpose,
+single-price call — pick the one that answers the question rather than running all
+five. `oneshot_deep_research_person` covers the whole chain when you genuinely
+need the full dossier.
+
+## Doing things
+
+`oneshot_email` / `oneshot_sms` / `oneshot_voice` reach a real person — see the
+spend-safety rule before any of them. `oneshot_build` and `oneshot_update_build`
+deploy a real website. `oneshot_commerce_search` / `oneshot_commerce_buy` complete
+a real purchase.
+
+## When the task is bigger than one tool
+
+If the objective needs planning, multiple tools, and more than a few minutes, hand
+it to `oneshot_compute` with a budget instead of orchestrating the chain yourself
+call by call. The orchestrator plans, executes, and stops at the budget, and
+`oneshot_compute_cancel` refunds whatever is left. See the
+`oneshot-compute-goals` skill.

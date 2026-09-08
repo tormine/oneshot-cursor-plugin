@@ -1,0 +1,17 @@
+<svg width="180" height="180" viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background -->
+  <rect width="180" height="180" rx="40" fill="#000000"/>
+  <!-- 3D Isometric Cube centered -->
+  <g transform="translate(32, 26)">
+    <path d="M58 14 L100 38 L58 62 L16 38 Z" fill="#34D399"/>
+    <path d="M16 38 L58 62 L58 110 L16 86 Z" fill="#10B981"/>
+    <path d="M58 62 L100 38 L100 86 L58 110 Z" fill="#059669"/>
+    <path d="M58 14 L100 38 L58 62 L16 38 Z" fill="url(#oneshotGlow)" opacity="0.3"/>
+  </g>
+  <defs>
+    <linearGradient id="oneshotGlow" x1="58" y1="14" x2="58" y2="62" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="white"/>
+      <stop offset="100%" stop-color="white" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+</svg>

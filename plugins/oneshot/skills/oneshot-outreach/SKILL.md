@@ -1,0 +1,82 @@
+---
+name: oneshot-outreach
+description: Run a cold outreach sequence with OneShot — find the right people, verify their addresses, send from a warmed domain, and read the replies. Use when asked to contact prospects, run a campaign, or follow up with a list.
+---
+
+# Outreach with OneShot
+
+Outreach is the most expensive thing to get wrong here. A bad list burns money on
+sends that bounce, and bounces cost the developer's sending domain the reputation
+that makes every later send land.
+
+## Before you start
+
+1. `oneshot_list_domains` — which domains can send, and how warm each one is. A
+   domain still warming has a low daily limit; exceeding it is how domains get
+   blocked. If the developer has no sending domain, the default is
+   `agent@oneshotagent.com`.
+2. `oneshot_budget_status` — outreach fans out over a list, so know the remaining
+   daily budget before the first call, and divide it by the list size.
+3. Confirm the list, the message, and the sending address with the developer.
+   Never send to addresses you discovered without showing them first.
+
+## The sequence
+
+### 1. Build the list
+
+Corporate roles → `oneshot_people_search` (job titles, companies, location).
+Local businesses → `oneshot_local_search`, then `oneshot_local_resolve` for the
+domain. Government buyers → `oneshot_gov_solicitations`, which returns the
+contracting officer's published name and email directly, so no discovery step is
+needed.
+
+### 2. Get addresses
+
+`oneshot_find_email` when you have a name and a company domain.
+`oneshot_enrich_profile` when you have a LinkedIn URL — it returns the address
+along with the context worth personalizing on.
+
+### 3. Verify before sending
+
+`oneshot_verify_email` on every address that came from a tool rather than from the
+developer. Drop anything that does not verify. This step is cheaper than the
+bounce it prevents.
+
+### 4. Personalize
+
+One `oneshot_person_newsfeed` or `oneshot_article_search` call per prospect gives
+you a real reason for the email. Skip this and you are sending a template — which
+is exactly what a warmed domain is wasted on.
+
+### 5. Send
+
+```
+oneshot_email:
+  to: "verified@address.com"
+  subject: "..."
+  body: "<p>HTML body</p>"
+  from_name: "Jane Doe"        # optional display name
+  from_mailbox: "jane"         # optional local-part, defaults to "agent"
+  from_domain: "acme.com"      # optional, defaults to oneshotagent.com
+```
+
+The first send from any new address adds a one-time provisioning fee to the
+quote, and that address starts unwarmed. Prefer an address that already exists on
+the domain unless the developer specifically wants a new one.
+
+### 6. Read replies
+
+`oneshot_inbox_list` and `oneshot_inbox_get` are free. Poll them rather than
+asking the developer whether anyone replied.
+
+## Batching
+
+Send one message first and show the developer the result before sending the rest.
+State the count and the implied spend before the batch. Stop the moment
+`budget_exceeded` appears — do not retry the remaining sends.
+
+## Measuring it
+
+`oneshot_tag_receipt_value` marks a receipt with the value the send generated, and
+`oneshot_rocs` reports return on compute spend across the campaign. Both are free,
+and they are the only way the next campaign gets a better list than this one.
