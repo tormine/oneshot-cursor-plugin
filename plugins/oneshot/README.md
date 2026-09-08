@@ -4,8 +4,11 @@ Real-world actions for Cursor. Send email from a domain you own, place phone
 calls, research people and companies, verify addresses, buy products, deploy
 sites, and hand long-running objectives to an autonomous orchestrator.
 
-Every call is priced per use and paid in USDC over [x402](https://x402.org) — no
-subscription, no per-seat licence, no key to rotate for each upstream vendor.
+Every call is priced per use — no subscription, no per-seat licence, no key to rotate
+for each upstream vendor. This plugin pays with [x402](https://x402.org): the wallet
+you configure signs each call in USDC on Base. OneShot also settles through Stripe for
+agents that pay by card, and draws down a prepaid credit balance before charging
+either rail.
 
 ## What you get
 
@@ -70,6 +73,10 @@ Paid tools quote before they charge, and the price depends on the tool — a web
 search is a fraction of a cent; a voice call is priced per minute; a compute goal
 spends up to the budget you set. Current rates:
 [docs.oneshotagent.com/pricing](https://docs.oneshotagent.com/pricing).
+
+Prices are the same on both rails. Through this plugin they settle in USDC from your
+wallet; through Stripe's Agentic Commerce Protocol the identical catalog is priced in
+USD and paid by card. Credits, if you hold any, are spent before either.
 
 Free, unmetered tools: budget status, balance, spend breakdown, receipts, RoCS,
 notifications, inbox reads, domain management, browser profile management, and all

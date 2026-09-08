@@ -5,10 +5,14 @@ alwaysApply: true
 
 # OneShot spend safety
 
-`oneshot_*` tools are not simulations. Each paid call signs a USDC payment from the
-developer's wallet on Base and settles on-chain. There is no sandbox, no undo, and
-no refund once a call settles. Treat every one as a purchase the developer is
-personally paying for.
+`oneshot_*` tools are not simulations. Each paid call spends real money: USDC signed
+from the developer's wallet on Base, or a prepaid credit balance they bought with a
+card, whichever is available. There is no sandbox, no undo, and no refund once a call
+settles. Treat every one as a purchase the developer is personally paying for.
+
+Credits being spent instead of on-chain USDC changes nothing about the caution — it is
+the same money, bought earlier. `oneshot_get_balance` shows the wallet;
+`oneshot_budget_status` shows what has been spent today against the cap, across both.
 
 ## Free vs paid
 

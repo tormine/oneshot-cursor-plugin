@@ -3,7 +3,7 @@
 <p align="center">
   Real-world actions for your coding agent — email, phone calls, research,
   enrichment, commerce, and autonomous compute.<br>
-  Priced per call, paid in USDC on Base. No subscription, no vendor keys to collect.
+  Priced per call. No subscription, no vendor keys to collect.
 </p>
 
 <p align="center">
@@ -81,6 +81,20 @@ sourced dossier. It cannot send email, SMS, or calls, and cannot buy anything.
 Paid tools quote before they charge. A web search is a fraction of a cent; a voice
 call is priced per minute; a compute goal spends up to the budget you set. Current
 rates: [docs.oneshotagent.com/pricing](https://docs.oneshotagent.com/pricing).
+
+### How you pay
+
+OneShot takes payment two ways, and this plugin uses the first:
+
+- **x402 — USDC on Base.** The wallet you configure above signs each call and it
+  settles on-chain. This is what the bundled MCP server does.
+- **Stripe.** Agents that speak Stripe's
+  [Agentic Commerce Protocol](https://docs.oneshotagent.com) buy the same tools with
+  a card — discover the catalog, open a checkout session, pay with a shared payment
+  token. No wallet, no crypto. That's a separate integration from this plugin.
+
+Either way a **credit balance is drawn down first**, and a fixed-price call fully
+covered by credits skips the payment step entirely.
 
 Free and unmetered: budget status, balance, spend breakdown, receipts, RoCS,
 notifications, inbox reads, domain management, browser profiles, and every compute
