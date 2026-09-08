@@ -15,11 +15,14 @@ that makes every later send land.
    domain still warming has a low daily limit; exceeding it is how domains get
    blocked.
 
-   If the developer owns no sending domain, **stop and ask** which sender to use.
-   Do not fall back to the shared `agent@oneshotagent.com` default for cold
-   outreach: it is shared infrastructure, and a campaign that draws spam
-   complaints there degrades deliverability for every other agent using it. The
-   default is for transactional replies to people who already wrote to you.
+   **Every agent sends from a domain it owns.** There is no shared fallback
+   sender — `oneshotagent.com` is OneShot's own domain and no agent can send from
+   it; the API rejects any address on a domain the caller does not own with
+   `domain_not_owned`.
+
+   So if `oneshot_list_domains` comes back empty, outreach cannot start. Stop and
+   tell the developer they need to register a sending domain first — passing a new
+   `from_domain` provisions and registers one. Do not guess at an address.
 2. `oneshot_budget_status` — outreach fans out over a list, so know the remaining
    daily budget before the first call, and divide it by the list size.
 3. Confirm the list, the message, and the sending address with the developer.
@@ -62,8 +65,13 @@ oneshot_email:
   body: "<p>HTML body</p>"
   from_name: "Jane Doe"        # optional display name
   from_mailbox: "jane"         # optional local-part, defaults to "agent"
-  from_domain: "acme.com"      # optional, defaults to oneshotagent.com
+  from_domain: "acme.com"      # a domain THIS agent owns; omit to rotate the pool
 ```
+
+Omitting both `from_domain` and `from_mailbox` is the good default: the server
+rotates across the agent's warmed domains and returns the address it picked.
+Pinning either one bypasses that rotation, so pin only when the thread or the
+campaign needs a specific address.
 
 The first send from any new address adds a one-time provisioning fee to the
 quote, and that address starts unwarmed. Prefer an address that already exists on
