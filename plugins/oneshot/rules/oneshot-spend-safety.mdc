@@ -14,21 +14,35 @@ Credits being spent instead of on-chain USDC changes nothing about the caution �
 the same money, bought earlier. `oneshot_get_balance` shows the wallet;
 `oneshot_budget_status` shows what has been spent today against the cap, across both.
 
-## Free vs paid
+## Free vs paid, and free vs safe
 
-Free — read-only, call these freely:
+Two different questions. A tool can cost nothing and still do something you cannot
+undo.
+
+**Free and read-only — call these freely:**
 
 `oneshot_budget_status`, `oneshot_get_balance`, `oneshot_spend_breakdown`,
 `oneshot_rocs`, `oneshot_rocs_by_goal`, `oneshot_receipts_list`,
-`oneshot_tag_receipt_value`, `oneshot_notifications`,
-`oneshot_mark_notification_read`, `oneshot_inbox_list`, `oneshot_inbox_get`,
+`oneshot_notifications`, `oneshot_inbox_list`, `oneshot_inbox_get`,
 `oneshot_sms_inbox_list`, `oneshot_sms_inbox_get`, `oneshot_list_domains`,
-`oneshot_pause_domain`, `oneshot_resume_domain`,
-`oneshot_browser_list_profiles`, `oneshot_browser_create_profile`,
-`oneshot_browser_delete_profile`, `oneshot_compute_status`,
-`oneshot_compute_tasks`, `oneshot_compute_cancel`, `oneshot_compute_respond`
+`oneshot_browser_list_profiles`, `oneshot_compute_status`, `oneshot_compute_tasks`
 
-Everything else costs USDC.
+**Free but state-changing — confirm before each one, exactly as if it were paid:**
+
+| Tool | What it does that you cannot take back |
+|---|---|
+| `oneshot_pause_domain` | Stops *all* sending from that domain until resumed |
+| `oneshot_resume_domain` | Resumes sending — including anything queued behind the pause |
+| `oneshot_browser_delete_profile` | Destroys a logged-in session; the login has to be redone by hand |
+| `oneshot_compute_cancel` | Ends a goal and its plan. The budget refunds; the work does not |
+| `oneshot_compute_respond` | Answers a human-in-the-loop question *as the developer*, unblocking paid work |
+| `oneshot_mark_notification_read` | Hides a budget or domain alert the developer may not have seen |
+| `oneshot_tag_receipt_value` | Writes to the RoCS ledger the developer makes decisions from |
+
+**Everything else costs USDC.**
+
+"It was free so I ran it" is not a reason. Pausing a sending domain mid-campaign
+costs nothing and breaks everything downstream of it.
 
 ## Rules
 

@@ -31,7 +31,11 @@ the person intelligence tools one at a time (`oneshot_social_profiles`,
 
 ## Running a batch
 
-1. Dedupe on email, then on domain. Duplicate rows are duplicate charges.
+1. Dedupe **people** on normalized email, or on name + company domain when the
+   address is what you are looking up. Never dedupe a person list on domain alone —
+   five people at `acme.com` are five records, and collapsing them to one silently
+   drops four leads before you ever pay to enrich them. Domain-only dedupe is for
+   **company** rows.
 2. Run **one** record end to end and show the developer the shape of the result.
    A field mapping that is wrong on record 1 is wrong on all 400.
 3. `oneshot_budget_status`, then batch the rest.

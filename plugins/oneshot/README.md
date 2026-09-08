@@ -4,7 +4,7 @@ Real-world actions for Cursor. Send email from a domain you own, place phone
 calls, research people and companies, verify addresses, buy products, deploy
 sites, and hand long-running objectives to an autonomous orchestrator.
 
-Every call is priced per use — no subscription, no per-seat licence, no key to rotate
+Every paid call is priced per use — no subscription, no per-seat licence, no key to rotate
 for each upstream vendor. This plugin pays with [x402](https://x402.org): the wallet
 you configure signs each call in USDC on Base. OneShot also settles through Stripe for
 agents that pay by card, and draws down a prepaid credit balance before charging

@@ -2,7 +2,10 @@
   "mcpServers": {
     "oneshot": {
       "command": "npx",
-      "args": ["-y", "@oneshot-agent/mcp-server"],
+      "args": [
+        "-y",
+        "@oneshot-agent/mcp-server@0.19.0"
+      ],
       "env": {
         "CDP_API_KEY_ID": "${CDP_API_KEY_ID}",
         "CDP_API_KEY_SECRET": "${CDP_API_KEY_SECRET}",

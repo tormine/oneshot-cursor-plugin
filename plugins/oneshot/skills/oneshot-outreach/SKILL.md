@@ -13,8 +13,13 @@ that makes every later send land.
 
 1. `oneshot_list_domains` — which domains can send, and how warm each one is. A
    domain still warming has a low daily limit; exceeding it is how domains get
-   blocked. If the developer has no sending domain, the default is
-   `agent@oneshotagent.com`.
+   blocked.
+
+   If the developer owns no sending domain, **stop and ask** which sender to use.
+   Do not fall back to the shared `agent@oneshotagent.com` default for cold
+   outreach: it is shared infrastructure, and a campaign that draws spam
+   complaints there degrades deliverability for every other agent using it. The
+   default is for transactional replies to people who already wrote to you.
 2. `oneshot_budget_status` — outreach fans out over a list, so know the remaining
    daily budget before the first call, and divide it by the list size.
 3. Confirm the list, the message, and the sending address with the developer.
@@ -72,8 +77,15 @@ asking the developer whether anyone replied.
 ## Batching
 
 Send one message first and show the developer the result before sending the rest.
-State the count and the implied spend before the batch. Stop the moment
-`budget_exceeded` appears — do not retry the remaining sends.
+State the count and the implied spend before the batch.
+
+Approval of that first send does not authorize the rest. Before continuing, show
+the developer the full recipient list and the exact template, and get explicit
+approval for the batch as a batch. Any message whose body differs materially from
+the approved template is a new approval, not a continuation of that one — a
+personalized line is fine; a different offer, claim, or call to action is not.
+
+Stop the moment `budget_exceeded` appears — do not retry the remaining sends.
 
 ## Measuring it
 

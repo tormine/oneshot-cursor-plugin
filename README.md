@@ -86,8 +86,11 @@ rates: [docs.oneshotagent.com/pricing](https://docs.oneshotagent.com/pricing).
 
 OneShot takes payment two ways, and this plugin uses the first:
 
-- **x402 — USDC on Base.** The wallet you configure above signs each call and it
-  settles on-chain. This is what the bundled MCP server does.
+- **x402 — USDC on Base.** The wallet you configure above signs each
+  payment-required call and it settles on-chain. This is what the bundled MCP
+  server does. A call that credits cover never reaches the signing step — the
+  wallet is still required, because anything the credit balance does not cover
+  falls back to it.
 - **Stripe.** Agents that speak Stripe's
   [Agentic Commerce Protocol](https://docs.oneshotagent.com) buy the same tools with
   a card — discover the catalog, open a checkout session, pay with a shared payment

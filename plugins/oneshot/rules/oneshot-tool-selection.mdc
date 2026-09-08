@@ -1,5 +1,6 @@
 ---
 description: Which OneShot tool to reach for — routing between the 50 tools by the shape of the question
+alwaysApply: true
 ---
 
 # Picking the right OneShot tool
