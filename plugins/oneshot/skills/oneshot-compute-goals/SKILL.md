@@ -42,13 +42,24 @@ learn that an objective was ambiguous is a small budget.
   hung one from the status endpoint alone.
 - `oneshot_compute_respond` — answer a human-in-the-loop task. The goal blocks
   until you do, so check for pending questions whenever progress stalls.
+- `oneshot_compute_pause` / `oneshot_compute_resume` — hold and continue a
+  recurring goal without losing its plan. Free. Only goals created with a
+  `schedule` are recurring and can be paused/resumed — a one-shot goal returns
+  an error. Use pause instead of cancelling when a goal needs a second look, is
+  spending faster than expected, or seems to be drifting off objective —
+  pausing costs nothing and the work already done is not lost, unlike a cancel.
+- `oneshot_compute_fund` — top up a recurring goal's budget when it is running
+  low or has hit its cap. Also recurring-goal only. Paid: quotes the top-up
+  amount before charging, and is rejected if it would exceed the
+  per-transaction cap. Confirm the amount with the developer first, same as
+  any other paid call.
 - `oneshot_compute_cancel` — stop and refund the remaining budget. Free, and the
-  right move the moment the objective turns out to be wrong. An unspent budget is
-  recoverable; a spent one is not.
+  right move once the objective itself turns out to be wrong (not just paused
+  or under-funded) — an unspent budget is recoverable; a spent one is not.
 
 ## Reporting back
 
-`oneshot_rocs_by_goal` breaks down return on compute spend per goal, and
+`oneshot_return_on_spend_by_goal` breaks down return on compute spend per goal, and
 `oneshot_receipts_list` itemizes every call the orchestrator made. When a goal
 costs more than expected, that list shows which step did it — read it before
 raising the budget on the next run.

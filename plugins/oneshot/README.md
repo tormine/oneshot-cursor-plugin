@@ -95,6 +95,9 @@ is what the model reads.
 - [oneshotagent.com](https://oneshotagent.com)
 - [Documentation](https://docs.oneshotagent.com)
 - [`@oneshot-agent/mcp-server`](https://www.npmjs.com/package/@oneshot-agent/mcp-server)
+- [Remote MCP (hosted)](https://docs.oneshotagent.com/sdk/remote-mcp) — the same
+  tools at `https://win.oneshotagent.com/mcp` for Grok Bot and other clients that
+  cannot run a local process; access-token auth, credits billing
 - [`@oneshot-agent/sdk`](https://www.npmjs.com/package/@oneshot-agent/sdk) — the
   TypeScript SDK this server wraps
 

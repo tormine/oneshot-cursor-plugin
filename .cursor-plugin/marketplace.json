@@ -6,7 +6,7 @@
   },
   "metadata": {
     "description": "The commercial action layer for AI agents — email, voice, SMS, research, enrichment, commerce, and autonomous compute, paid per call in USDC.",
-    "version": "0.1.0"
+    "version": "0.3.0"
   },
   "plugins": [
     {

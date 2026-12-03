@@ -28,21 +28,24 @@ first and report the remaining budget in your output.
 Work outward from what you were given, cheapest first, and stop as soon as the
 question is answered.
 
-1. **Resolve the subject.** A LinkedIn URL or email → `oneshot_enrich_profile`. A
-   name plus company → `oneshot_people_search`. A domain, name, or ticker →
-   `oneshot_enrich_company`. A local business name and address →
-   `oneshot_local_resolve`. Confirm you have the right entity before spending
+1. **Resolve the subject.** A LinkedIn URL or email → `oneshot_person_profile`. A
+   name plus company → `oneshot_person_find`. A domain, name, or ticker →
+   `oneshot_company_profile`. A local business name and address →
+   `oneshot_business_resolve`. Confirm you have the right entity before spending
    anything further — a dossier on the wrong person is a total loss.
-2. **Establish context.** `oneshot_enrich_company` on their employer. For a
-   government buyer, `oneshot_gov_solicitations` on the relevant NAICS code shows
+2. **Establish context.** `oneshot_company_profile` on their employer. For a
+   government buyer, `oneshot_record_solicitations_find` on the relevant NAICS code shows
    what they are actually buying.
-3. **Find the current signal.** `oneshot_person_newsfeed` for recent posts,
-   `oneshot_article_search` for press. This is what makes a dossier worth paying
+3. **Find the current signal.** `oneshot_person_posts` for recent posts,
+   `oneshot_person_articles` for press. This is what makes a dossier worth paying
    for — a title and a company are free everywhere.
-4. **Go deeper only when asked.** `oneshot_social_profiles`,
-   `oneshot_person_interests`, and `oneshot_person_interactions` are separate
-   charges. `oneshot_deep_research_person` runs the whole chain — use it when the
-   developer asked for a full dossier, not as a first move.
+4. **Go deeper only when asked.** `oneshot_person_social_accounts`,
+   `oneshot_person_interests`, and `oneshot_person_followers` are separate
+   charges. `oneshot_person_dossier` returns the profile, known social accounts,
+   articles, recent posts and a written summary in one call; it does not run
+   `oneshot_person_interests` or `oneshot_person_followers`. When only one of
+   those sections is needed, the single-purpose tool is the cheaper first move;
+   use the dossier when the developer asked for one.
 
 ## Output
 

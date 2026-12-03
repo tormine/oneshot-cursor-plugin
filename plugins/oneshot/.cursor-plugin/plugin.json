@@ -1,8 +1,8 @@
 {
   "name": "oneshot",
   "displayName": "OneShot Agent",
-  "version": "0.1.0",
-  "description": "Real-world actions for Cursor: send email, place phone calls, research people and companies, find and verify addresses, buy products, build sites, and run autonomous compute goals. 50 tools, each priced per call and paid in USDC over x402.",
+  "version": "0.3.0",
+  "description": "Real-world actions for Cursor: send email, place phone calls, research people and companies, find and verify addresses, buy products, build sites, and run autonomous compute goals. 269 tools, each priced per call and paid in USDC over x402.",
   "author": {
     "name": "OneShot Agent",
     "email": "tormine@gmail.com",

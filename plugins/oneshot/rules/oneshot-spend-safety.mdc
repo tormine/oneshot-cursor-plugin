@@ -22,7 +22,7 @@ undo.
 **Free and read-only — call these freely:**
 
 `oneshot_budget_status`, `oneshot_get_balance`, `oneshot_spend_breakdown`,
-`oneshot_rocs`, `oneshot_rocs_by_goal`, `oneshot_receipts_list`,
+`oneshot_return_on_spend`, `oneshot_return_on_spend_by_goal`, `oneshot_receipts_list`,
 `oneshot_notifications`, `oneshot_inbox_list`, `oneshot_inbox_get`,
 `oneshot_sms_inbox_list`, `oneshot_sms_inbox_get`, `oneshot_list_domains`,
 `oneshot_browser_list_profiles`, `oneshot_compute_status`, `oneshot_compute_tasks`
@@ -35,11 +35,15 @@ undo.
 | `oneshot_resume_domain` | Resumes sending — including anything queued behind the pause |
 | `oneshot_browser_delete_profile` | Destroys a logged-in session; the login has to be redone by hand |
 | `oneshot_compute_cancel` | Ends a goal and its plan. The budget refunds; the work does not |
+| `oneshot_compute_pause` | Stops a recurring goal's scheduled runs until resumed |
+| `oneshot_compute_resume` | Resumes a paused goal's scheduled runs |
 | `oneshot_compute_respond` | Answers a human-in-the-loop question *as the developer*, unblocking paid work |
 | `oneshot_mark_notification_read` | Hides a budget or domain alert the developer may not have seen |
 | `oneshot_tag_receipt_value` | Writes to the RoCS ledger the developer makes decisions from |
 
-**Everything else costs USDC.**
+**Everything else costs USDC** — including `oneshot_compute_fund`, which moves USDC
+directly into a goal's budget. Confirm the amount and the goal before funding, the
+same as any other paid call.
 
 "It was free so I ran it" is not a reason. Pausing a sending domain mid-campaign
 costs nothing and breaks everything downstream of it.
@@ -55,9 +59,9 @@ costs nothing and breaks everything downstream of it.
    tool out over more than a handful of records. Report the remaining daily budget
    before you start, not after you have spent it.
 4. **Cheapest sufficient tool first.** `oneshot_web_search` before
-   `oneshot_research`; `oneshot_research` before `oneshot_deep_research_person`;
-   `oneshot_local_search` before `oneshot_people_search` for main-street
-   businesses; `oneshot_gov_solicitations` for government buyers.
+   `oneshot_research`; `oneshot_research` before `oneshot_person_dossier`;
+   `oneshot_business_find` before `oneshot_person_find` for main-street
+   businesses; `oneshot_record_solicitations_find` for government buyers.
 5. **Never loop a paid tool without a cap.** State the record count and the
    implied total before the first call in the batch.
 6. **A failed call can still have cost money.** On error, read
@@ -72,7 +76,7 @@ the line, not yours.
 - Show the full recipient, subject, and body — and get explicit approval — before
   the send. Never send to an address the developer did not supply or approve.
 - Never invent recipients, and never send to a list the developer has not seen.
-- Verify with `oneshot_verify_email` before sending to an address discovered by a
+- Verify with `oneshot_person_email_status` before sending to an address discovered by a
   tool rather than given by the developer. Bounces damage domain reputation for
   every later send.
 - `oneshot_commerce_buy` completes a real purchase. Confirm the item, quantity,

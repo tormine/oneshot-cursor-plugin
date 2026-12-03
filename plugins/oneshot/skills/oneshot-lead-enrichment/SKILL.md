@@ -18,16 +18,16 @@ Report that count to the developer with the implied spend before you start.
 
 | Input | Tool | Returns |
 |---|---|---|
-| LinkedIn URL or email | `oneshot_enrich_profile` | Title, company, location, socials |
-| Name + company domain | `oneshot_find_email` | Best-guess address with confidence |
-| Any email | `oneshot_verify_email` | Deliverability |
-| Domain, name, LinkedIn, ticker | `oneshot_enrich_company` | Size, industry, funding, location |
-| Business name + address | `oneshot_local_resolve` | Domain, phone, open/closed, confidence |
+| LinkedIn URL or email | `oneshot_person_profile` | Title, company, location, socials |
+| Name + company domain | `oneshot_person_email` | Best-guess address with confidence |
+| Any email | `oneshot_person_email_status` | Deliverability |
+| Domain, name, LinkedIn, ticker | `oneshot_company_profile` | Size, industry, funding, location |
+| Business name + address | `oneshot_business_resolve` | Domain, phone, open/closed, confidence |
 
 For depth beyond the record — what someone writes about, who they talk to — use
-the person intelligence tools one at a time (`oneshot_social_profiles`,
-`oneshot_person_interests`, `oneshot_person_interactions`), not the full
-`oneshot_deep_research_person` chain, unless the developer asked for a dossier.
+the person intelligence tools one at a time (`oneshot_person_social_accounts`,
+`oneshot_person_interests`, `oneshot_person_followers`), not the full
+`oneshot_person_dossier` chain, unless the developer asked for a dossier.
 
 ## Running a batch
 
@@ -48,8 +48,8 @@ the person intelligence tools one at a time (`oneshot_social_profiles`,
 
 A provider returning nothing for a record still costs. Do not retry a
 zero-result lookup with the same inputs — it will return the same nothing. Try a
-different tool (a `oneshot_find_email` miss sometimes resolves through
-`oneshot_enrich_profile` on the LinkedIn URL) or mark the record unresolved and
+different tool (a `oneshot_person_email` miss sometimes resolves through
+`oneshot_person_profile` on the LinkedIn URL) or mark the record unresolved and
 move on.
 
 If several records in a row come back empty, stop the batch and check

@@ -32,27 +32,27 @@ that makes every later send land.
 
 ### 1. Build the list
 
-Corporate roles → `oneshot_people_search` (job titles, companies, location).
-Local businesses → `oneshot_local_search`, then `oneshot_local_resolve` for the
-domain. Government buyers → `oneshot_gov_solicitations`, which returns the
+Corporate roles → `oneshot_person_find` (job titles, companies, location).
+Local businesses → `oneshot_business_find`, then `oneshot_business_resolve` for the
+domain. Government buyers → `oneshot_record_solicitations_find`, which returns the
 contracting officer's published name and email directly, so no discovery step is
 needed.
 
 ### 2. Get addresses
 
-`oneshot_find_email` when you have a name and a company domain.
-`oneshot_enrich_profile` when you have a LinkedIn URL — it returns the address
+`oneshot_person_email` when you have a name and a company domain.
+`oneshot_person_profile` when you have a LinkedIn URL — it returns the address
 along with the context worth personalizing on.
 
 ### 3. Verify before sending
 
-`oneshot_verify_email` on every address that came from a tool rather than from the
+`oneshot_person_email_status` on every address that came from a tool rather than from the
 developer. Drop anything that does not verify. This step is cheaper than the
 bounce it prevents.
 
 ### 4. Personalize
 
-One `oneshot_person_newsfeed` or `oneshot_article_search` call per prospect gives
+One `oneshot_person_posts` or `oneshot_person_articles` call per prospect gives
 you a real reason for the email. Skip this and you are sending a template — which
 is exactly what a warmed domain is wasted on.
 
@@ -64,7 +64,7 @@ oneshot_email:
   subject: "..."
   body: "<p>HTML body</p>"
   from_name: "Jane Doe"        # optional display name
-  from_mailbox: "jane"         # optional local-part, defaults to "agent"
+  from_mailbox: "jane"         # optional; one of the domain's addresses, defaults to its main one
   from_domain: "acme.com"      # a domain THIS agent owns; omit to rotate the pool
 ```
 
@@ -73,9 +73,10 @@ rotates across the agent's warmed domains and returns the address it picked.
 Pinning either one bypasses that rotation, so pin only when the thread or the
 campaign needs a specific address.
 
-The first send from any new address adds a one-time provisioning fee to the
-quote, and that address starts unwarmed. Prefer an address that already exists on
-the domain unless the developer specifically wants a new one.
+A domain sends only from the addresses bought with it (`addresses[]` in
+`oneshot_list_domains`). Another address returns `confirmation_required` with the
+setup quote that adds it, and nothing is sent: show that quote to the developer,
+who buys it. Prefer an address the domain already has.
 
 ### 6. Read replies
 
@@ -98,5 +99,5 @@ Stop the moment `budget_exceeded` appears — do not retry the remaining sends.
 ## Measuring it
 
 `oneshot_tag_receipt_value` marks a receipt with the value the send generated, and
-`oneshot_rocs` reports return on compute spend across the campaign. Both are free,
+`oneshot_return_on_spend` reports return on compute spend across the campaign. Both are free,
 and they are the only way the next campaign gets a better list than this one.
